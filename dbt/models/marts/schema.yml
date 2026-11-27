@@ -1,0 +1,13 @@
+version: 2
+
+models:
+  - name: fct_orders
+    description: Fato didática de pedidos, uma linha por pedido ativo.
+    columns:
+      - name: order_id
+        description: Identificador único do pedido.
+        tests:
+          - not_null
+          - unique
+  - name: agg_quarterly_order_sales
+    description: Total bruto de pedidos pagos por trimestre de criação do pedido (hipótese provisória SPEC-001).

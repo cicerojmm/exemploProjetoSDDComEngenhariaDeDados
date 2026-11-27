@@ -1,0 +1,14 @@
+version: 2
+
+sources:
+  - name: landing
+    database: "s3tablescatalog/CHANGE-ME-table-bucket"
+    schema: ecommerce
+    tables:
+      - name: orders
+        description: Pedidos normalizados e atualizados pelo job Glue na tabela Iceberg do S3 Tables.
+        columns:
+          - name: order_id
+            description: Chave do pedido na origem.
+          - name: is_deleted
+            description: Marca tombstones de CDC para excluir pedidos removidos da visão analítica.

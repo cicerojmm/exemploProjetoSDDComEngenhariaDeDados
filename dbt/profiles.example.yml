@@ -1,0 +1,14 @@
+# Copie para profiles.yml no container de execução. Configure autenticação IAM
+# pelo mecanismo aprovado no ambiente; nunca commite credenciais.
+sdd_lakehouse:
+  target: dev
+  outputs:
+    dev:
+      type: athena
+      region_name: us-east-1
+      database: awsdatacatalog
+      schema: ecommerce
+      s3_staging_dir: s3://CHANGE-ME-athena-results/dbt/
+      work_group: primary
+      threads: 4
+      # Acesso via IAM role/profile; dbt escreve nos modelos com catalog_name.

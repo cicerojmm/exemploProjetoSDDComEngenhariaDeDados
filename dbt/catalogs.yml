@@ -1,0 +1,8 @@
+catalogs:
+  - name: orders_s3_tables
+    type: s3_tables
+    table_format: iceberg
+    config:
+      athena:
+        # Deve corresponder ao table bucket AWS e ter a integração Glue habilitada.
+        catalog_database: s3tablescatalog/CHANGE-ME-table-bucket
